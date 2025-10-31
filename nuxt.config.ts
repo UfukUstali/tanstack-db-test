@@ -44,10 +44,10 @@ export default defineNuxtConfig({
     srcDir: "sw",
     filename: "sw.ts",
     manifest: {
-      name: "<PROJECT NAME>",
-      short_name: "<PROJECT NAME>",
+      name: "Zeiterfassung",
+      short_name: "Zeiterfassung",
       lang: "de",
-      theme_color: "#E15143",
+      theme_color: "#00DC82",
       background_color: "#000000",
       orientation: "portrait-primary",
       icons: [

@@ -17,8 +17,7 @@ self.addEventListener("message", (event) => {
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
 const entries = self.__WB_MANIFEST;
-if (import.meta.env.DEV)
-  entries.push({ url: "/", revision: Math.random().toString() });
+entries.push({ url: "/", revision: Math.random().toString() });
 
 precacheAndRoute(entries);
 

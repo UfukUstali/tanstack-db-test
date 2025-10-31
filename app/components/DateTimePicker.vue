@@ -31,13 +31,13 @@ function setMinute(v: number) {
 </script>
 
 <template>
-  <UPopover>
+  <UDrawer>
     <UButton color="neutral" variant="subtle" icon="i-lucide-calendar">
       {{ datetime.format("YYYY-MM-DD HH:mm") }}
     </UButton>
 
     <template #content>
-      <div class="flex gap-2">
+      <div class="flex w-full flex-col gap-2 md:flex-row md:justify-center">
         <UCalendar
           :multiple="false"
           :range="false"
@@ -52,7 +52,7 @@ function setMinute(v: number) {
           "
           class="p-2 pr-0"
         />
-        <div class="flex min-w-80">
+        <div class="flex h-48 min-w-80 md:h-auto">
           <TimePickerItem
             :slide-count="24"
             label="Hour"
@@ -70,5 +70,5 @@ function setMinute(v: number) {
         </div>
       </div>
     </template>
-  </UPopover>
+  </UDrawer>
 </template>

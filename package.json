@@ -14,7 +14,8 @@
     "db:studio": "drizzle-kit studio",
     "db:schema": "tsx ./scripts/schema.ts",
     "db:schemadiff": "tsx ./scripts/schemadiff.ts",
-    "pwa:gen": "pwa-assets-generator --preset minimal-2023 ./public/logo-192x192.png"
+    "pwa:gen": "pwa-assets-generator --preset minimal-2023 ./public/logo.svg",
+    "pwa:gen1": "pwa-assets-generator --help"
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.19",
@@ -51,9 +52,12 @@
     "@dxup/nuxt": "^0.2.0",
     "@iconify/json": "^2.2.387",
     "@types/nodemailer": "^7.0.1",
+    "@vite-pwa/assets-generator": "^1.0.2",
     "drizzle-kit": "^0.31.4",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.7.1",
+    "sharp": "^0.34.4",
+    "sharp-ico": "^0.1.5",
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2"
   }

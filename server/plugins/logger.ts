@@ -8,6 +8,6 @@ export default defineNitroPlugin((nitro) => {
       return;
     }
 
-    console.log("[PROJECT NAME]", event.path, error);
+    console.log("[zeiterfassung]", event.path, error);
   });
 });

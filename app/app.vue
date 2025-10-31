@@ -1,5 +1,5 @@
 <template>
-
+  <NuxtPwaAssets />
   <UApp>
     <NuxtRouteAnnouncer />
     <NuxtLayout>
