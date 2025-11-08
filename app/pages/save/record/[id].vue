@@ -21,9 +21,9 @@ const record = records.get(id.value);
 
 const name = ref(record?.name ?? "What was this all about?");
 const notes = ref(record?.notes ?? "");
-const start = ref(new Date(record?.start ?? clickedDate.value ?? new Date()));
+const start = ref(record?.start ?? clickedDate.value ?? new Date());
 const end = ref(
-  new Date(record?.end ?? dayjs(clickedDate.value).add(1, "hour").toDate()),
+  record?.end ?? dayjs(clickedDate.value).add(1, "hour").toDate(),
 );
 const rating = ref(record?.rating ?? undefined);
 
@@ -41,13 +41,13 @@ const fo = useForm({
     if (isNew.value) {
       const res = records.insert({
         ...value,
-        start: start.value.toISOString(),
-        end: end.value.toISOString(),
+        start: start.value,
+        end: end.value,
       });
       await res.isPersisted.promise;
       id.value = value.id;
     } else {
-      records.update([id.value], ([old]) => {
+      records.update(id.value, (old) => {
         if (!old || old.id !== value.id) {
           return;
         }
@@ -57,11 +57,11 @@ const fo = useForm({
         if (old.notes !== value.notes) {
           old.notes = value.notes;
         }
-        if (old.start !== value.start.toISOString()) {
-          old.start = value.start.toISOString();
+        if (old.start.toISOString() !== value.start.toISOString()) {
+          old.start = value.start;
         }
-        if (old.end !== value.end.toISOString()) {
-          old.end = value.end.toISOString();
+        if (old.end.toISOString() !== value.end.toISOString()) {
+          old.end = value.end;
         }
         if (old.rating !== value.rating) {
           old.rating = value.rating;

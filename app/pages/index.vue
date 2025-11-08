@@ -23,13 +23,7 @@ const isDark = computed({
 const viewDate = ref(dayjs());
 
 const data = useLiveQuery((q) => {
-  return q.from({ record: records }).fn.select(({ record }) => {
-    return {
-      ...record,
-      start: new Date(record.start),
-      end: new Date(record.end),
-    };
-  });
+  return q.from({ record: records });
 });
 const ratingColorMap = new Map<undefined | number, string>([
   [undefined, "var(--ui-info)"],
